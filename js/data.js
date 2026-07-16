@@ -102,6 +102,14 @@ async function saveOverride(id, patch) {
   return updated;
 }
 
+/** Hapus dokumen (hanya untuk dokumen milik sendiri, peran Analis/Operator). */
+async function deleteDocument(id) {
+  await apiFetch(`/api/documents/${encodeURIComponent(id)}`, { method: 'DELETE' });
+  if (_docsCache) {
+    _docsCache = _docsCache.filter((d) => d.id !== id);
+  }
+}
+
 /* ===== Konfigurasi Form & Formula (dipakai halaman Verifikator) ===== */
 async function fetchFormConfig() {
   const res = await apiFetch('/api/form-config');

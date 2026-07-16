@@ -28,6 +28,7 @@ Tanpa langkah ini, halaman login akan gagal terus (karena masih menunjuk ke URL 
 - **Backend bersama (baru)**: login, dokumen, dan konfigurasi form & formula sekarang tersimpan di server (`sigapsci-api`) dan benar-benar tersinkron real-time dengan SIGAP Mobile — bukan lagi simulasi `localStorage` per-browser.
 - **Halaman Status Dokumen (baru)**: "Verifikasi Dokumen" di sisi operator diubah menjadi pelacak progres nyata — 3 tahap (Diajukan Operator → Menunggu Verifikasi → Perlu Revisi/Terverifikasi) berdasarkan status dokumen sesungguhnya, dengan dropdown untuk memilih dokumen mana yang mau dilihat progresnya.
 - **Notifikasi (baru)**: tombol lonceng di dashboard (operator & verifikator) sekarang menampilkan daftar nyata — operator diberi tahu saat dokumennya terkirim/diverifikasi/perlu revisi, verifikator diberi tahu saat ada dokumen baru yang perlu ditinjau. Dihitung langsung dari data dokumen terbaru setiap dibuka.
+- **Hapus dokumen (baru)**: tombol ikon hapus (×) muncul di setiap baris dokumen List Dokumen — **hanya untuk dokumen yang diajukan oleh diri sendiri** (tersembunyi untuk dokumen milik operator lain, dan sama sekali tidak muncul di sisi Verifikator). Ada konfirmasi sebelum benar-benar terhapus, dan penghapusan langsung tersimpan di server (`DELETE /api/documents/:id`).
 
 ## 👤 Peran Verifikator (baru)
 
