@@ -1,0 +1,11 @@
+{
+  "name": "sigap-administrasi-operasional",
+  "version": "1.0.0",
+  "description": "SIGAP: Sistem Informasi Gesit Administrasi Operasional Proyek — aplikasi web statis (HTML/CSS/JS murni) untuk administrasi dokumen COW/COA proyek survei.",
+  "private": true,
+  "scripts": {
+    "start": "npx serve .",
+    "dev": "npx serve ."
+  },
+  "license": "UNLICENSED"
+}

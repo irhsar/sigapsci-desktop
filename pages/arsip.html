@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SIGAP — Arsip Dokumen</title>
+<script>(function(){
+  var session=null; try{session=JSON.parse(localStorage.getItem('sigap_session'));}catch(e){}
+  if(!session||!session.token){location.replace('../index.html');return;}
+  if(session.role==='verifikator'){location.replace('verifikator-dashboard.html');}
+})();</script>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body data-page="arsip">
+<div class="app-shell">
+
+  <div class="d-sidebar">
+    <div class="sb-brand">
+      <div class="mk"><i data-icon="ship" data-size="18"></i></div>
+      <div><b>SIGAP</b><small>ADMINISTRASI OPERASIONAL</small></div>
+    </div>
+    <div class="nav-group">
+      <small>Menu</small>
+      <a class="nav-item" data-page="dashboard" href="dashboard.html"><i data-icon="dashboard"></i>Dashboard</a>
+      <a class="nav-item" href="dashboard.html#doc-table-section"><i data-icon="documents"></i>List Dokumen</a>
+      <a class="nav-item" data-page="arsip" href="arsip.html"><i data-icon="archive"></i>Arsip Dokumen</a>
+      <a class="nav-item" data-page="verifikasi" href="verifikasi.html"><i data-icon="check-circle"></i>Verifikasi Dokumen</a>
+      <a class="nav-item" data-page="admin-email" href="admin-email.html"><i data-icon="mail"></i>Kirim Dokumen Final</a>
+    </div>
+    <div class="nav-group">
+      <small>Lainnya</small>
+      <a class="nav-item"><i data-icon="settings"></i>Pengaturan</a>
+    </div>
+    <div class="sb-spacer"></div>
+    <div class="sb-user"><div class="av" data-user-initials>AW</div><div><div class="nm" data-user-name>Andra Wicaksono</div><div class="rl">Admin Survey</div></div></div>
+    <button class="sb-logout" onclick="logout()"><i data-icon="logout"></i>Keluar</button>
+  </div>
+
+  <div class="d-main">
+    <div class="d-topbar">
+      <a class="back" href="dashboard.html"><span class="arr"><i data-icon="arrow-left" data-size="15"></i></span>Kembali ke Dashboard</a>
+      <h2>Arsip Dokumen</h2>
+      <div class="search-box"><i data-icon="search"></i><input id="archiveSearch" placeholder="Cari nama berkas..."></div>
+    </div>
+
+    <div class="d-content">
+      <div class="month-tabs" id="month-tabs"></div>
+      <div class="pdf-grid" id="pdf-grid"></div>
+    </div>
+  </div>
+</div>
+
+<script src="../js/icons.js"></script>
+<script src="../js/config.js"></script>
+<script src="../js/data.js"></script>
+<script src="../js/app.js"></script>
+<script src="../js/auth.js"></script>
+<script>
+function renderMonth(month) {
+  const grid = document.getElementById('pdf-grid');
+  const files = ARCHIVE_FILES[month] || [];
+  if (files.length === 0) {
+    grid.innerHTML = `<div class="empty-state"><i data-icon="archive" data-size="34"></i><div>Belum ada berkas untuk bulan ini.</div></div>`;
+  } else {
+    grid.innerHTML = files.map(f => `
+      <div class="pdf-card" data-name="${f.name.toLowerCase()}">
+        <div class="pdf-icon"><i data-icon="file-pdf" data-size="20"></i></div>
+        <b>${f.name}</b><small>${f.size} &middot; ${f.date}</small>
+        <div class="pdf-actions">
+          <button class="btn-outline" onclick="showToast('Membuka pratinjau ' + '${f.name}'.replace(/'/g,''))"><i data-icon="eye" data-size="13"></i>Lihat</button>
+          <button class="btn-fill" onclick="showToast('Mengunduh ' + '${f.name}'.replace(/'/g,''), 'download')"><i data-icon="download" data-size="13"></i>Unduh</button>
+        </div>
+      </div>
+    `).join('');
+  }
+  ICON.hydrate(grid);
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  const months = Object.keys(ARCHIVE_FILES);
+  const tabsEl = document.getElementById('month-tabs');
+  tabsEl.innerHTML = months.map((m, i) => `<div class="m ${i === 0 ? 'active' : ''}" data-month="${m}">${m}</div>`).join('');
+  tabsEl.querySelectorAll('.m').forEach(el => {
+    el.addEventListener('click', () => {
+      tabsEl.querySelectorAll('.m').forEach(x => x.classList.remove('active'));
+      el.classList.add('active');
+      renderMonth(el.getAttribute('data-month'));
+    });
+  });
+  renderMonth(months[0]);
+
+  document.getElementById('archiveSearch').addEventListener('input', (e) => {
+    const q = e.target.value.trim().toLowerCase();
+    document.querySelectorAll('#pdf-grid .pdf-card').forEach(card => {
+      card.style.display = card.getAttribute('data-name').includes(q) ? '' : 'none';
+    });
+  });
+});
+</script>
+</body>
+</html>

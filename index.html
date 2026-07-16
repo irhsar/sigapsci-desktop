@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SIGAP — Masuk</title>
+<meta name="description" content="SIGAP: Sistem Informasi Gesit Administrasi Operasional Proyek — PT SUCOFINDO (Persero)">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="login-page">
+
+  <div class="login-card">
+    <div class="login-brandrow">
+      <div class="login-emblem"><i data-icon="check-badge" data-size="28"></i></div>
+      <div class="login-org">PT SUCOFINDO (Persero)</div>
+      <div class="login-appname">SIGAP</div>
+      <div class="login-tagline">Sistem Informasi Gesit Administrasi Operasional Proyek</div>
+    </div>
+
+    <div class="role-toggle" id="role-toggle">
+      <button type="button" class="role-option active" data-role="operator">
+        <i data-icon="edit" data-size="18"></i>
+        <b>Analis / Operator</b>
+        <span>Administrasi &amp; input dokumen</span>
+      </button>
+      <button type="button" class="role-option" data-role="verifikator">
+        <i data-icon="check-circle" data-size="18"></i>
+        <b>Verifikator</b>
+        <span>Tinjau &amp; kelola konfigurasi</span>
+      </button>
+    </div>
+
+    <div class="login-error" id="login-error">
+      <i data-icon="x" data-size="15"></i><span>Username dan password wajib diisi.</span>
+    </div>
+
+    <form class="login-form" id="login-form">
+      <div class="f-field">
+        <label class="f-label" for="username">Username</label>
+        <input class="f-input" id="username" name="username" autocomplete="username" placeholder="mis. andra.wicaksono">
+      </div>
+      <div class="f-field">
+        <label class="f-label" for="password">Password</label>
+        <div class="pw-wrap">
+          <input class="f-input" id="password" name="password" type="password" autocomplete="current-password" placeholder="Masukkan password">
+          <button type="button" class="pw-toggle" id="pw-toggle" aria-label="Tampilkan password"><i data-icon="eye" data-size="15"></i></button>
+        </div>
+      </div>
+      <button type="submit" class="btn-fill login-submit"><i data-icon="check" data-size="14"></i>Masuk</button>
+    </form>
+
+    <div class="login-note">
+      Gunakan akun internal SUCOFINDO Anda.<br>
+      <b>Akun demo:</b> andra.wicaksono / irfan.maulana &mdash; password: <code>sigap123</code>
+    </div>
+  </div>
+
+<script src="js/icons.js"></script>
+<script src="js/config.js"></script>
+<script src="js/data.js"></script>
+<script src="js/login.js"></script>
+</body>
+</html>

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SIGAP — Tinjau Dokumen</title>
+<script>(function(){
+  var session=null; try{session=JSON.parse(localStorage.getItem('sigap_session'));}catch(e){}
+  if(!session||!session.token){location.replace('../index.html');return;}
+  if(session.role!=='verifikator'){location.replace('dashboard.html');}
+})();</script>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body data-page="verifikator-dashboard">
+<div class="app-shell">
+
+  <div class="d-sidebar">
+    <div class="sb-brand">
+      <div class="mk"><i data-icon="ship" data-size="18"></i></div>
+      <div><b>SIGAP</b><small>PANEL VERIFIKATOR</small></div>
+    </div>
+    <div class="nav-group">
+      <small>Menu</small>
+      <a class="nav-item" data-page="verifikator-dashboard" href="verifikator-dashboard.html"><i data-icon="dashboard"></i>Dashboard</a>
+      <a class="nav-item" data-page="verifikasi" href="verifikasi.html"><i data-icon="check-circle"></i>Verifikasi Dokumen</a>
+      <a class="nav-item" data-page="konfigurasi-form" href="konfigurasi-form.html"><i data-icon="settings"></i>Konfigurasi Form &amp; Formula</a>
+    </div>
+    <div class="nav-group">
+      <small>Lainnya</small>
+      <a class="nav-item"><i data-icon="settings"></i>Pengaturan</a>
+    </div>
+    <div class="sb-spacer"></div>
+    <div class="sb-user"><div class="av" data-user-initials>IM</div><div><div class="nm" data-user-name>Irfan Maulana</div><div class="rl" data-role-label>Verifikator</div></div></div>
+    <button class="sb-logout" onclick="logout()"><i data-icon="logout"></i>Keluar</button>
+  </div>
+
+  <div class="d-main">
+    <div class="d-topbar">
+      <a class="back" href="verifikator-dashboard.html"><span class="arr"><i data-icon="arrow-left" data-size="15"></i></span>Kembali ke Dashboard</a>
+      <h2 id="doc-title">Tinjau Dokumen</h2>
+      <div class="tb-right" id="doc-status-badge"></div>
+    </div>
+
+    <div class="d-content" id="content">
+      <!-- diisi oleh js/verifikator.js -->
+    </div>
+  </div>
+</div>
+
+<script src="../js/icons.js"></script>
+<script src="../js/config.js"></script>
+<script src="../js/data.js"></script>
+<script src="../js/app.js"></script>
+<script src="../js/auth.js"></script>
+<script src="../js/verifikator.js"></script>
+</body>
+</html>

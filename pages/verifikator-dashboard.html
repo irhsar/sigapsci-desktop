@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SIGAP — Dashboard Verifikator</title>
+<script>(function(){
+  var session=null; try{session=JSON.parse(localStorage.getItem('sigap_session'));}catch(e){}
+  if(!session||!session.token){location.replace('../index.html');return;}
+  if(session.role!=='verifikator'){location.replace('dashboard.html');}
+})();</script>
+<meta name="description" content="SIGAP: Sistem Informasi Gesit Administrasi Operasional Proyek — Verifikator">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body data-page="verifikator-dashboard">
+<div class="app-shell">
+
+  <div class="d-sidebar">
+    <div class="sb-brand">
+      <div class="mk"><i data-icon="ship" data-size="18"></i></div>
+      <div><b>SIGAP</b><small>PANEL VERIFIKATOR</small></div>
+    </div>
+    <div class="nav-group">
+      <small>Menu</small>
+      <a class="nav-item active" data-page="verifikator-dashboard" href="verifikator-dashboard.html"><i data-icon="dashboard"></i>Dashboard</a>
+      <a class="nav-item" data-page="verifikasi" href="verifikasi.html"><i data-icon="check-circle"></i>Verifikasi Dokumen</a>
+      <a class="nav-item" data-page="konfigurasi-form" href="konfigurasi-form.html"><i data-icon="settings"></i>Konfigurasi Form &amp; Formula</a>
+    </div>
+    <div class="nav-group">
+      <small>Lainnya</small>
+      <a class="nav-item"><i data-icon="settings"></i>Pengaturan</a>
+    </div>
+    <div class="sb-spacer"></div>
+    <div class="sb-user"><div class="av" data-user-initials>IM</div><div><div class="nm" data-user-name>Irfan Maulana</div><div class="rl" data-role-label>Verifikator</div></div></div>
+    <button class="sb-logout" onclick="logout()"><i data-icon="logout"></i>Keluar</button>
+  </div>
+
+  <div class="d-main">
+    <div class="d-topbar">
+      <h2>Dashboard Verifikator</h2>
+      <div class="search-box"><i data-icon="search"></i><input id="globalSearch" placeholder="Cari nomor sertifikat, vessel, buyer..."></div>
+      <div class="tb-right">
+        <button class="bell"><i data-icon="bell"></i></button>
+        <div class="tb-profile"><div class="av" data-user-initials>IM</div><div class="txt"><b data-user-name-short>Irfan M.</b><small data-role-label>Verifikator</small></div></div>
+      </div>
+    </div>
+
+    <div class="d-content">
+      <div class="kpi-row" id="vf-stats">
+        <div class="card"><div class="card-head"><h4>Total Dokumen</h4></div><div class="kpi-num" id="stat-total">0</div><div class="kpi-label">Seluruh status</div></div>
+        <div class="card"><div class="card-head"><h4>Menunggu Verifikasi</h4></div><div class="kpi-num" id="stat-progress">0</div><div class="kpi-label">Perlu ditinjau</div></div>
+        <div class="card"><div class="card-head"><h4>Terverifikasi</h4></div><div class="kpi-num" id="stat-verified">0</div><div class="kpi-label">Sudah disetujui</div></div>
+        <div class="card"><div class="card-head"><h4>Perlu Revisi</h4></div><div class="kpi-num" id="stat-revisi">0</div><div class="kpi-label">Dikembalikan ke operator</div></div>
+      </div>
+
+      <div class="table-wrap" id="doc-table-section">
+        <div class="tw-head">
+          <h4>Seluruh Dokumen COA &amp; COW</h4>
+          <div class="filters" id="doc-filters">
+            <div class="chip-f active">Semua</div>
+            <div class="chip-f">Menunggu Verifikasi</div>
+            <div class="chip-f">Terverifikasi</div>
+            <div class="chip-f">Draft</div>
+            <div class="chip-f">Perlu Revisi</div>
+          </div>
+        </div>
+        <div class="table-scroll">
+          <table class="doc-table">
+            <tr><th>No. Sertifikat</th><th>Vessel</th><th>Buyer Unit</th><th>Tanggal</th><th>Status</th><th>Aksi</th></tr>
+            <tbody id="doc-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="../js/icons.js"></script>
+<script src="../js/config.js"></script>
+<script src="../js/data.js"></script>
+<script src="../js/app.js"></script>
+<script src="../js/auth.js"></script>
+<script src="../js/verifikator.js"></script>
+</body>
+</html>

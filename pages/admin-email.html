@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SIGAP — Kirim Dokumen Final</title>
+<script>(function(){
+  var session=null; try{session=JSON.parse(localStorage.getItem('sigap_session'));}catch(e){}
+  if(!session||!session.token){location.replace('../index.html');return;}
+  if(session.role==='verifikator'){location.replace('verifikator-dashboard.html');}
+})();</script>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body data-page="admin-email">
+<div class="app-shell">
+
+  <div class="d-sidebar">
+    <div class="sb-brand">
+      <div class="mk"><i data-icon="ship" data-size="18"></i></div>
+      <div><b>SIGAP</b><small>ADMINISTRASI OPERASIONAL</small></div>
+    </div>
+    <div class="nav-group">
+      <small>Menu</small>
+      <a class="nav-item" data-page="dashboard" href="dashboard.html"><i data-icon="dashboard"></i>Dashboard</a>
+      <a class="nav-item" href="dashboard.html#doc-table-section"><i data-icon="documents"></i>List Dokumen</a>
+      <a class="nav-item" data-page="arsip" href="arsip.html"><i data-icon="archive"></i>Arsip Dokumen</a>
+      <a class="nav-item" data-page="verifikasi" href="verifikasi.html"><i data-icon="check-circle"></i>Verifikasi Dokumen</a>
+      <a class="nav-item" data-page="admin-email" href="admin-email.html"><i data-icon="mail"></i>Kirim Dokumen Final</a>
+    </div>
+    <div class="nav-group">
+      <small>Lainnya</small>
+      <a class="nav-item"><i data-icon="settings"></i>Pengaturan</a>
+    </div>
+    <div class="sb-spacer"></div>
+    <div class="sb-user"><div class="av" data-user-initials>AW</div><div><div class="nm" data-user-name>Andra Wicaksono</div><div class="rl">Admin Survey</div></div></div>
+    <button class="sb-logout" onclick="logout()"><i data-icon="logout"></i>Keluar</button>
+  </div>
+
+  <div class="d-main">
+    <div class="d-topbar">
+      <a class="back" href="dashboard.html"><span class="arr"><i data-icon="arrow-left" data-size="15"></i></span>Kembali ke Dashboard</a>
+      <h2>Kirim Dokumen Final &amp; Status Pengiriman</h2>
+      <div></div>
+    </div>
+
+    <div class="d-content">
+      <div class="admin-split">
+        <div class="table-wrap">
+          <div class="tw-head"><h4>Submit COA yang Telah TTD</h4></div>
+          <form id="submit-form">
+            <div class="f-field"><label class="f-label">Pilih Dokumen Draft</label>
+              <select class="f-select" id="doc-select"></select></div>
+            <div class="upload-box"><b><i data-icon="upload" data-size="16"></i>Unggah PDF Bertandatangan</b>Tarik file ke sini atau klik untuk memilih (.pdf, maks 10MB)</div>
+            <div class="f-field"><label class="f-label">Email Tujuan Klien</label>
+              <input class="f-input" value="procurement@paitonenergy.co.id"></div>
+            <div class="f-field"><label class="f-label">Catatan (opsional)</label>
+              <textarea class="f-input" rows="3" placeholder="Tambahkan catatan pengiriman..."></textarea></div>
+            <button type="submit" class="btn-fill" style="width:100%;padding:12px;justify-content:center;"><i data-icon="send" data-size="14"></i>Kirim ke Klien</button>
+          </form>
+        </div>
+
+        <div class="table-wrap">
+          <div class="tw-head"><h4>Status Pengiriman Email ke Klien</h4>
+            <div class="filters" id="email-filters">
+              <div class="chip-f active">Semua</div>
+              <div class="chip-f">Gagal</div>
+            </div>
+          </div>
+          <div class="table-scroll">
+            <table class="doc-table" id="email-table">
+              <tr><th>No. Sertifikat</th><th>Klien</th><th>Tgl Kirim</th><th>Status Kirim</th><th>Dibuka</th><th>Aksi</th></tr>
+              <tbody id="email-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="table-wrap" id="email-template-section">
+        <div class="tw-head">
+          <h4>Template Pesan Email Notifikasi</h4>
+          <span class="today-tag">Dipakai saat "Kirim ke Klien"</span>
+        </div>
+        <div class="f-field"><label class="f-label">Subjek Email</label>
+          <input class="f-input" id="tpl-subject"></div>
+        <div class="f-field"><label class="f-label">Isi Pesan</label>
+          <textarea class="f-input" id="tpl-body" rows="7" style="font-family:var(--f-mono);font-size:12px;"></textarea></div>
+        <div class="token-legend">
+          <span class="token-chip">{{no_sertifikat}}</span>
+          <span class="token-chip">{{vessel}}</span>
+          <span class="token-chip">{{nama_klien}}</span>
+          <span class="token-chip">{{buyer_unit}}</span>
+          <span class="token-chip">{{tanggal}}</span>
+          <span class="token-hint">Klik untuk menyisipkan ke posisi kursor pada isi pesan</span>
+        </div>
+        <div style="display:flex;gap:10px;margin-top:16px;flex-wrap:wrap;">
+          <button class="btn-fill" id="tpl-save"><i data-icon="save" data-size="13"></i>Simpan Template</button>
+          <button class="btn-outline" id="tpl-preview-toggle"><i data-icon="eye" data-size="13"></i>Lihat Pratinjau</button>
+          <button class="btn-outline" id="tpl-reset"><i data-icon="refresh" data-size="13"></i>Kembalikan Default</button>
+        </div>
+        <div class="email-preview" id="tpl-preview" style="display:none;">
+          <div class="ep-head"><i data-icon="mail" data-size="14"></i><span>Pratinjau &mdash; data diambil dari dokumen terpilih di atas</span></div>
+          <div class="ep-subject" id="ep-subject"></div>
+          <div class="ep-body" id="ep-body"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="../js/icons.js"></script>
+<script src="../js/config.js"></script>
+<script src="../js/data.js"></script>
+<script src="../js/app.js"></script>
+<script src="../js/auth.js"></script>
+<script>
+const emailStatusLabel = { sent: "Terkirim", failed: "Gagal", queued: "Diproses" };
+
+const DEFAULT_EMAIL_TEMPLATE = {
+  subject: "Sertifikat {{no_sertifikat}} — {{vessel}} Telah Terbit",
+  body: `Yth. Tim Procurement {{nama_klien}},
+
+Bersama email ini kami sampaikan sertifikat {{no_sertifikat}} untuk vessel {{vessel}} ({{buyer_unit}}) yang telah selesai diproses dan ditandatangani per tanggal {{tanggal}}.
+
+Mohon dapat diperiksa dan dikonfirmasi penerimaannya. Dokumen asli akan menyusul dikirimkan sesuai prosedur pengiriman fisik yang berlaku.
+
+Terima kasih atas kerja sama Anda.
+
+Hormat kami,
+Tim Survei PT SUCOFINDO (Persero)`
+};
+
+function getEmailTemplate() {
+  try {
+    return JSON.parse(localStorage.getItem('sigap_email_template')) || DEFAULT_EMAIL_TEMPLATE;
+  } catch (e) { return DEFAULT_EMAIL_TEMPLATE; }
+}
+function saveEmailTemplate(tpl) {
+  localStorage.setItem('sigap_email_template', JSON.stringify(tpl));
+}
+function fillTemplate(str, doc) {
+  const client = (doc && doc.buyer) || 'PT. Paiton Energy';
+  return str
+    .replace(/{{no_sertifikat}}/g, (doc && doc.certNo) || '—')
+    .replace(/{{vessel}}/g, (doc && doc.vessel) || '—')
+    .replace(/{{nama_klien}}/g, client)
+    .replace(/{{buyer_unit}}/g, (doc && doc.buyerUnit) || '—')
+    .replace(/{{tanggal}}/g, (doc && doc.date) || new Date().toLocaleDateString('id-ID'));
+}
+
+function renderEmailRows(filter) {
+  const tbody = document.getElementById('email-tbody');
+  const rows = EMAIL_STATUS.filter(r => !filter || filter === 'Semua' || (filter === 'Gagal' && r.status === 'failed'));
+  if (rows.length === 0) {
+    tbody.innerHTML = `<tr><td colspan="6"><div class="empty-state"><i data-icon="mail" data-size="30"></i><div>Tidak ada data untuk filter ini.</div></div></td></tr>`;
+  } else {
+    tbody.innerHTML = rows.map(r => `
+      <tr>
+        <td class="doc-no"><b>${r.certNo}</b></td>
+        <td>${r.client}</td>
+        <td>${r.sentDate}</td>
+        <td><span class="badge ${r.status}"><i></i>${emailStatusLabel[r.status]}</span></td>
+        <td>${r.opened}</td>
+        <td><button class="btn-outline" onclick="showToast('Email untuk ${r.certNo} dikirim ulang', 'refresh')"><i data-icon="refresh" data-size="13"></i>Kirim Ulang</button></td>
+      </tr>
+    `).join('');
+  }
+  ICON.hydrate(tbody);
+}
+
+document.addEventListener('DOMContentLoaded', async () => {
+  try { await ensureDocsLoaded(); } catch (err) { showToast(err.message, 'x'); }
+  const select = document.getElementById('doc-select');
+  select.innerHTML = getAllDocs().map(d => `<option value="${d.id}">${d.certNo} — ${d.vessel}</option>`).join('');
+
+  renderEmailRows('Semua');
+  initChipFilter(document.getElementById('email-filters'), renderEmailRows);
+
+  document.getElementById('submit-form').addEventListener('submit', (e) => {
+    e.preventDefault();
+    showToast('Dokumen berhasil dikirim ke klien', 'send');
+  });
+
+  /* ===== Template pesan email ===== */
+  const tpl = getEmailTemplate();
+  const subjectInput = document.getElementById('tpl-subject');
+  const bodyInput = document.getElementById('tpl-body');
+  subjectInput.value = tpl.subject;
+  bodyInput.value = tpl.body;
+
+  document.getElementById('tpl-save').addEventListener('click', () => {
+    saveEmailTemplate({ subject: subjectInput.value, body: bodyInput.value });
+    showToast('Template email disimpan', 'save');
+  });
+
+  document.getElementById('tpl-reset').addEventListener('click', () => {
+    subjectInput.value = DEFAULT_EMAIL_TEMPLATE.subject;
+    bodyInput.value = DEFAULT_EMAIL_TEMPLATE.body;
+    showToast('Template dikembalikan ke default', 'refresh');
+  });
+
+  document.querySelectorAll('.token-chip').forEach(chip => {
+    chip.addEventListener('click', () => {
+      const token = chip.textContent.trim();
+      const start = bodyInput.selectionStart || bodyInput.value.length;
+      const end = bodyInput.selectionEnd || bodyInput.value.length;
+      bodyInput.value = bodyInput.value.slice(0, start) + token + bodyInput.value.slice(end);
+      bodyInput.focus();
+      bodyInput.selectionStart = bodyInput.selectionEnd = start + token.length;
+    });
+  });
+
+  const previewBox = document.getElementById('tpl-preview');
+  document.getElementById('tpl-preview-toggle').addEventListener('click', () => {
+    const showing = previewBox.style.display !== 'none';
+    if (showing) { previewBox.style.display = 'none'; return; }
+    const doc = getAllDocs().find(d => d.id === select.value) || getAllDocs()[0];
+    document.getElementById('ep-subject').textContent = fillTemplate(subjectInput.value, doc);
+    document.getElementById('ep-body').textContent = fillTemplate(bodyInput.value, doc);
+    previewBox.style.display = 'block';
+  });
+
+  select.addEventListener('change', () => {
+    if (previewBox.style.display === 'none') return;
+    const doc = getAllDocs().find(d => d.id === select.value);
+    document.getElementById('ep-subject').textContent = fillTemplate(subjectInput.value, doc);
+    document.getElementById('ep-body').textContent = fillTemplate(bodyInput.value, doc);
+  });
+});
+</script>
+</body>
+</html>

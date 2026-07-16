@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SIGAP — Konfigurasi Form &amp; Formula</title>
+<script>(function(){
+  var session=null; try{session=JSON.parse(localStorage.getItem('sigap_session'));}catch(e){}
+  if(!session||!session.token){location.replace('../index.html');return;}
+  if(session.role!=='verifikator'){location.replace('dashboard.html');}
+})();</script>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body data-page="verifikator-dashboard">
+<div class="app-shell">
+
+  <div class="d-sidebar">
+    <div class="sb-brand">
+      <div class="mk"><i data-icon="ship" data-size="18"></i></div>
+      <div><b>SIGAP</b><small>PANEL VERIFIKATOR</small></div>
+    </div>
+    <div class="nav-group">
+      <small>Menu</small>
+      <a class="nav-item" data-page="verifikator-dashboard" href="verifikator-dashboard.html"><i data-icon="dashboard"></i>Dashboard</a>
+      <a class="nav-item" data-page="verifikasi" href="verifikasi.html"><i data-icon="check-circle"></i>Verifikasi Dokumen</a>
+      <a class="nav-item active" data-page="konfigurasi-form" href="konfigurasi-form.html"><i data-icon="settings"></i>Konfigurasi Form &amp; Formula</a>
+    </div>
+    <div class="nav-group">
+      <small>Lainnya</small>
+      <a class="nav-item"><i data-icon="settings"></i>Pengaturan</a>
+    </div>
+    <div class="sb-spacer"></div>
+    <div class="sb-user"><div class="av" data-user-initials>IM</div><div><div class="nm" data-user-name>Irfan Maulana</div><div class="rl" data-role-label>Verifikator</div></div></div>
+    <button class="sb-logout" onclick="logout()"><i data-icon="logout"></i>Keluar</button>
+  </div>
+
+  <div class="d-main">
+    <div class="d-topbar">
+      <a class="back" href="verifikator-dashboard.html"><span class="arr"><i data-icon="arrow-left" data-size="15"></i></span>Kembali ke Dashboard</a>
+      <h2>Konfigurasi Form &amp; Formula</h2>
+      <div></div>
+    </div>
+
+    <div class="d-content">
+      <div class="config-note">
+        <i data-icon="check-circle" data-size="16"></i>
+        <p>Kolom &amp; formula yang diatur di sini menentukan field input yang muncul pada formulir <b>Certificate of Weight</b> dan <b>Certificate of Analysis</b> di aplikasi <b>SIGAP Mobile (tampilan Analis/Operator)</b>. Perubahan langsung tersimpan di server bersama (sigapsci-api) sehingga terbaca oleh SIGAP Mobile tanpa perlu build ulang.</p>
+      </div>
+
+      <div class="table-wrap">
+        <div class="tw-head">
+          <h4>Kolom Input — Draught Survey (Certificate of Weight)</h4>
+          <button class="btn-outline" id="add-draught-row"><i data-icon="plus" data-size="13"></i>Tambah Baris</button>
+        </div>
+        <div class="table-scroll">
+          <table class="doc-table" id="draught-config-table">
+            <tr><th style="width:26%">Label Baris</th><th style="width:20%">Kunci (Key)</th><th style="width:28%">Formula</th><th style="width:16%">Satuan</th><th style="width:10%">Aksi</th></tr>
+            <tbody id="draught-config-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <div class="tw-head">
+          <h4>Kolom Parameter — Certificate of Analysis</h4>
+          <button class="btn-outline" id="add-coa-row"><i data-icon="plus" data-size="13"></i>Tambah Parameter</button>
+        </div>
+        <div class="table-scroll">
+          <table class="doc-table" id="coa-config-table">
+            <tr><th style="width:30%">Label Parameter</th><th style="width:20%">Kunci (Key)</th><th style="width:20%">Satuan</th><th style="width:20%">Basis Berlaku</th><th style="width:10%">Aksi</th></tr>
+            <tbody id="coa-config-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div style="display:flex;gap:10px;">
+        <button class="btn-fill" id="config-save"><i data-icon="save" data-size="14"></i>Simpan Konfigurasi</button>
+        <button class="btn-outline" id="config-reset"><i data-icon="refresh" data-size="14"></i>Kembalikan Default</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="../js/icons.js"></script>
+<script src="../js/config.js"></script>
+<script src="../js/data.js"></script>
+<script src="../js/app.js"></script>
+<script src="../js/auth.js"></script>
+<script src="../js/konfigurasi.js"></script>
+</body>
+</html>
