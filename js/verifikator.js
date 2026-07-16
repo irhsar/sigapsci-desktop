@@ -59,6 +59,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     vfRenderStats();
     vfRenderRows(null);
     initChipFilter(document.getElementById('doc-filters'), (label) => vfRenderRows(label === 'Semua' ? null : label));
+    if (typeof initNotificationBell === 'function') initNotificationBell();
 
     const searchInput = document.getElementById('globalSearch');
     if (searchInput) {

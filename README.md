@@ -26,6 +26,8 @@ Tanpa langkah ini, halaman login akan gagal terus (karena masih menunjuk ke URL 
 - **Fitur edit template email (baru)** pada halaman Kirim Dokumen Final — subjek & isi pesan bisa diubah, mendukung token dinamis, dan ada pratinjau sebelum dikirim.
 - **Tipografi profesional (baru)**: font diganti dari Poppins/Inter menjadi **Public Sans** (dipakai lembaga resmi seperti U.S. Web Design System) + IBM Plex Mono untuk data teknis — kesan lebih formal/institusional dan tidak generik.
 - **Backend bersama (baru)**: login, dokumen, dan konfigurasi form & formula sekarang tersimpan di server (`sigapsci-api`) dan benar-benar tersinkron real-time dengan SIGAP Mobile — bukan lagi simulasi `localStorage` per-browser.
+- **Halaman Status Dokumen (baru)**: "Verifikasi Dokumen" di sisi operator diubah menjadi pelacak progres nyata — 3 tahap (Diajukan Operator → Menunggu Verifikasi → Perlu Revisi/Terverifikasi) berdasarkan status dokumen sesungguhnya, dengan dropdown untuk memilih dokumen mana yang mau dilihat progresnya.
+- **Notifikasi (baru)**: tombol lonceng di dashboard (operator & verifikator) sekarang menampilkan daftar nyata — operator diberi tahu saat dokumennya terkirim/diverifikasi/perlu revisi, verifikator diberi tahu saat ada dokumen baru yang perlu ditinjau. Dihitung langsung dari data dokumen terbaru setiap dibuka.
 
 ## 👤 Peran Verifikator (baru)
 

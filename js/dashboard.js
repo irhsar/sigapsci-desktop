@@ -51,6 +51,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   renderDocRows('Semua');
   initChipFilter(document.getElementById('doc-filters'), (label) => renderDocRows(label));
   renderMonthlyDocChart(document.getElementById('monthlyChart'), MONTHLY_DOC_COUNT);
+  if (typeof initNotificationBell === 'function') initNotificationBell();
 
   const searchInput = document.getElementById('globalSearch');
   if (searchInput) {
